@@ -1,0 +1,35 @@
+@echo off
+echo 🔥 Setting up Deepfake Project...
+
+REM Create folders
+mkdir datasets
+mkdir models
+
+REM Create kaggle folder
+mkdir %USERPROFILE%\.kaggle
+
+REM Move kaggle.json (if exists in Downloads)
+move %USERPROFILE%\Downloads\kaggle.json %USERPROFILE%\.kaggle\
+
+echo ✅ Kaggle setup done
+
+REM Install packages
+pip install kaggle torch torchvision transformers timm opencv-python pillow numpy
+
+echo ✅ Packages installed
+
+REM Go to datasets
+cd datasets
+
+REM Download dataset
+kaggle datasets download -d xhlulu/140k-real-and-fake-faces
+
+echo ✅ Dataset downloaded
+
+REM Extract
+powershell -Command "Expand-Archive 140k-real-and-fake-faces.zip"
+
+echo ✅ Dataset extracted
+
+echo 🎉 FULL SETUP COMPLETED
+pause

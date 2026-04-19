@@ -1,0 +1,7 @@
+/* content.css – minimal injected styles for TruthLens overlays */
+#__truthlens_banner,
+#truthlens-alert,
+#truthlens-ctx-result {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+  box-sizing: border-box !important;
+}
